@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saleem Basha — Cloud Computing & Full-Stack Engineer</title>
+    <meta name="description" content="Portfolio of Saleem Basha, Cloud Computing student & Full-Stack Developer specializing in AWS, Azure, DevOps, and Responsive Web Engineering.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           CSS DESIGN SYSTEM & TOKENS
+           ========================================== */
+        :root {
+            --bg-dark: #070a12;
+            --bg-card: rgba(15, 21, 36, 0.75);
+            --bg-card-hover: rgba(26, 36, 60, 0.9);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --secondary: #ec4899;
+            --secondary-glow: rgba(236, 72, 153, 0.4);
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --whatsapp-color: #25D366;
+            --whatsapp-glow: rgba(37, 211, 102, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================
+           NAVBAR
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 10, 18, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--whatsapp-color), #128C7E);
+            color: #fff;
+            padding: 0.65rem 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 15px var(--whatsapp-glow);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ==========================================
+           HERO SECTION & MYNI ANIMATED IMAGE FRAME
+           ========================================== */
+        .hero {
+            padding: 160px 0 90px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc, #f472b6, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            box-shadow: 0 10px 25px var(--whatsapp-glow);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #fff;
+            box-shadow: 0 10px 25px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ------------------------------------------
+           MYNI ANIMATED HERO IMAGE CONTAINER
+           ------------------------------------------ */
+        .hero-visual-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .animated-image-stage {
+            position: relative;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: levitate 6s ease-in-out infinite;
+        }
+
+        @keyframes levitate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(1.5deg); }
+        }
+
+        .aura-spin-ring {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--primary),
+                var(--accent-cyan),
+                var(--secondary),
+                var(--accent-green),
+                var(--primary)
+            );
+            animation: spin 8s linear infinite;
+            filter: blur(14px);
+            opacity: 0.85;
+            z-index: 1;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .hologram-border {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 180deg,
+                #38bdf8,
+                #ec4899,
+                #818cf8,
+                #38bdf8
+            );
+            animation: spin 12s linear infinite reverse;
+            z-index: 2;
+        }
+
+        .image-container-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--bg-dark);
+            border: 4px solid rgba(255, 255, 255, 0.25);
+            z-index: 3;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .animated-image-stage:hover .user-hero-img {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .orbit-badge {
+            position: absolute;
+            background: rgba(15, 21, 36, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .badge-1 {
+            top: 20px;
+            left: -20px;
+            animation: float-badge-1 5s ease-in-out infinite;
+        }
+
+        .badge-2 {
+            bottom: 30px;
+            right: -20px;
+            animation: float-badge-2 6s ease-in-out infinite 1s;
+        }
+
+        @keyframes float-badge-1 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes float-badge-2 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .image-customizer-bar {
+            margin-top: 2rem;
+            background: rgba(15, 21, 36, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .customizer-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .anim-style-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .anim-style-btn.active, .anim-style-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .upload-img-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: #fff;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Animation Styles presets */
+        .style-square .animated-image-stage, 
+        .style-square .aura-spin-ring, 
+        .style-square .hologram-border, 
+        .style-square .image-container-inner {
+            border-radius: 28px !important;
+        }
+
+        .style-pulse .aura-spin-ring {
+            animation: pulse-aura 2s ease-in-out infinite alternate !important;
+        }
+
+        @keyframes pulse-aura {
+            0% { transform: scale(0.95); opacity: 0.6; }
+            100% { transform: scale(1.1); opacity: 1; filter: blur(20px); }
+        }
+
+        /* ==========================================
+           SECTIONS COMMON
+           ========================================== */
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* ==========================================
+           SERVICES & SKILLS CARDS
+           ========================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.2rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: var(--primary-glow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           CONTACT & MAP LOCATION SECTION
+           (EVERY CARD IS CLICKABLE & REDIRECTS INSTANTLY)
+           ========================================== */
+        .contact-section {
+            background: linear-gradient(180deg, transparent, rgba(10, 14, 26, 0.9));
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .contact-cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .contact-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            outline: none;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--card-accent, var(--primary));
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card-link:hover .contact-card {
+            transform: translateY(-6px) scale(1.02);
+            background: var(--bg-card-hover);
+            border-color: var(--card-accent, var(--primary));
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-card-whatsapp { --card-accent: #25D366; }
+        .contact-card-whatsapp:hover { box-shadow: 0 15px 30px var(--whatsapp-glow) !important; }
+        .contact-card-email { --card-accent: #ec4899; }
+        .contact-card-phone { --card-accent: #06b6d4; }
+        .contact-card-location { --card-accent: #f59e0b; }
+
+        .contact-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--card-accent, var(--primary));
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card-link:hover .contact-icon-wrapper {
+            background: var(--card-accent, var(--primary));
+            color: #fff;
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .contact-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+            word-break: break-word;
+        }
+
+        .contact-action-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--card-accent, var(--primary));
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card-link:hover .contact-action-badge {
+            transform: translateX(4px);
+        }
+
+        /* ------------------------------------------
+           MAP LOCATION CARD & EMBED CONTAINER
+           ------------------------------------------ */
+        .map-wrapper-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .map-header {
+            padding: 1.5rem 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .map-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .map-title-box i {
+            font-size: 1.4rem;
+            color: #f59e0b;
+        }
+
+        .map-iframe-container {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            background: #111726;
+        }
+
+        .map-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg) contrast(1.1);
+        }
+
+        .map-footer-cta {
+            padding: 1.2rem 1.8rem;
+            background: rgba(255, 255, 255, 0.03);
+            text-align: center;
+        }
+
+        /* Inline Number Configuration Editor Modal/Box */
+        .phone-config-bar {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.8rem 1.2rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .phone-config-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #a5b4fc;
+        }
+
+        .phone-edit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            background: #050811;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        /* ==========================================
+           RESPONSIVE BREAKPOINTS
+           ========================================== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-subtitle { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 10, 18, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                transform: translateY(-150%);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .nav-links.active { transform: translateY(0); }
+            .animated-image-stage { width: 280px; height: 280px; }
+            .contact-cards-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero { padding-top: 130px; }
+            .animated-image-stage { width: 240px; height: 240px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header>
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#home" class="logo">
+                    SALEEM BASHA <div class="logo-dot"></div>
+                </a>
+
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#contact" class="nav-link">Contact & Map</a></li>
+                </ul>
+
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <!-- Direct WhatsApp Quick Link -->
+                    <a href="https://wa.me/919876543210?text=Hi%20Saleem%20Basha,%20I'm%20visiting%20your%20website!" id="nav-whatsapp-link" target="_blank" class="nav-cta">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    
+                    <button class="mobile-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                
+                <!-- Left Text -->
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <div class="badge-dot"></div> Cloud Computing & DevOps Engineer
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="gradient-text">Saleem Basha</span> <br>
+                        Cloud & Web Architect.
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        Specializing in AWS, Azure, Linux, DevOps pipelines, and ultra-responsive full-stack web application development.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <!-- Direct WhatsApp & Phone Redirection Buttons -->
+                        <a href="https://wa.me/919876543210?text=Hi%20Saleem%20Basha,%20I'd%20like%20to%20connect!" id="hero-whatsapp-btn" target="_blank" class="btn btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp Chat
+                        </a>
+
+                        <a href="tel:+919876543210" id="hero-phone-btn" class="btn btn-primary">
+                            <i class="fa-solid fa-phone"></i> Call Me Directly
+                        </a>
+
+                        <a href="#contact" class="btn btn-secondary">
+                            View Map & Contact <i class="fa-solid fa-location-dot"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Animated Hero Image Stage (MYNI IMAGE) -->
+                <div class="hero-visual-wrapper">
+                    <div class="animated-image-stage" id="stage-frame">
+                        <div class="aura-spin-ring"></div>
+                        <div class="hologram-border"></div>
+
+                        <!-- Image Container with MYNI IMAGE -->
+                        <div class="image-container-inner">
+                            <img id="user-hero-img" 
+                                 class="user-hero-img" 
+                                 src="./myni.png" 
+                                 onerror="this.src='./avatar.png'"
+                                 alt="Saleem Basha Profile Picture">
+                        </div>
+
+                        <!-- Floating Badges -->
+                        <div class="orbit-badge badge-1">
+                            <i class="fa-solid fa-cloud" style="color: var(--accent-cyan);"></i> Cloud & DevOps
+                        </div>
+                        <div class="orbit-badge badge-2">
+                            <i class="fa-solid fa-bolt" style="color: var(--secondary);"></i> 100% Responsive
+                        </div>
+                    </div>
+
+                    <!-- Customizer Bar: Allows user to change image & animation style directly -->
+                    <div class="image-customizer-bar">
+                        <span class="customizer-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Image Style:</span>
+                        <button class="anim-style-btn active" onclick="setAnimStyle('circle')">Circle Aura</button>
+                        <button class="anim-style-btn" onclick="setAnimStyle('square')">Squircle</button>
+                        <button class="anim-style-btn" onclick="setAnimStyle('pulse')">Pulse Neon</button>
+                        
+                        <label for="file-input" class="upload-img-btn">
+                            <i class="fa-solid fa-upload"></i> Change My Image
+                        </label>
+                        <input type="file" id="file-input" accept="image/*" onchange="previewUserImage(event)">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT & SERVICES SECTION ================= -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Specialization</span>
+                <h2 class="section-title">Cloud Infrastructure & Engineering</h2>
+                <p class="section-desc">Building resilient cloud solutions, automated CI/CD pipelines, and high-availability web apps.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="service-title">AWS & Azure Cloud</h3>
+                    <p class="service-desc">Architecting cloud infrastructure, EC2 instances, VPC networks, and serverless deployments.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <h3 class="service-title">DevOps & Linux Administration</h3>
+                    <p class="service-desc">Containerization with Docker, Kubernetes management, Bash scripting, and automated deployment pipelines.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="service-title">Responsive Web Apps</h3>
+                    <p class="service-desc">Crafting modern, fast-loading interfaces that look perfect on all mobile, tablet, and desktop screens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT & MAP LOCATION SECTION ================= -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title">Contact & Map Location</h2>
+                <p class="section-desc">Click ANY card below to open WhatsApp, launch a Phone Call, send an Email, or open Map Location!</p>
+            </div>
+
+            <!-- Phone Number Editor Bar -->
+            <div class="phone-config-bar">
+                <div class="phone-config-info">
+                    <i class="fa-solid fa-gear" style="font-size: 1.1rem;"></i>
+                    <span>Active Phone / WhatsApp Number: <strong id="active-num-display" style="color: #fff;">+91 98765 43210</strong></span>
+                </div>
+                <button class="phone-edit-btn" onclick="updatePhoneNumberPrompt()">
+                    <i class="fa-solid fa-pen"></i> Change Phone Number
+                </button>
+            </div>
+
+            <div class="contact-grid">
+                
+                <!-- 4 Interactive Contact Cards Grid -->
+                <div class="contact-cards-container">
+                    
+                    <!-- 1. WHATSAPP CARD -->
+                    <a href="https://wa.me/919876543210?text=Hi%20Saleem%20Basha,%20I'm%20contacting%20you%20from%20your%20website!" 
+                       id="card-link-whatsapp"
+                       target="_blank" 
+                       class="contact-card-link"
+                       title="Click to launch WhatsApp Chat">
+                        <div class="contact-card contact-card-whatsapp">
+                            <div class="contact-icon-wrapper">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <span class="contact-label">Instant Message</span>
+                            <h4 class="contact-value" id="card-whatsapp-val">+91 98765 43210</h4>
+                            <span class="contact-action-badge">
+                                Click to Chat on WhatsApp <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 2. PHONE CARD -->
+                    <a href="tel:+919876543210" 
+                       id="card-link-phone"
+                       class="contact-card-link"
+                       title="Click to initiate direct phone call">
+                        <div class="contact-card contact-card-phone">
+                            <div class="contact-icon-wrapper">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span class="contact-label">Direct Phone Call</span>
+                            <h4 class="contact-value" id="card-phone-val">+91 98765 43210</h4>
+                            <span class="contact-action-badge">
+                                Click to Call Now <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 3. EMAIL CARD -->
+                    <a href="mailto:saleembasha@example.com?subject=Inquiry%20from%20Website" 
+                       id="card-link-email"
+                       class="contact-card-link"
+                       title="Click to send Email">
+                        <div class="contact-card contact-card-email">
+                            <div class="contact-icon-wrapper">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <span class="contact-label">Official Email</span>
+                            <h4 class="contact-value" id="card-email-val">saleembasha@example.com</h4>
+                            <span class="contact-action-badge">
+                                Click to Send Email <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- 4. LOCATION MAP CARD -->
+                    <a href="https://maps.google.com/?q=Bangalore,Karnataka,India" 
+                       id="card-link-location"
+                       target="_blank" 
+                       class="contact-card-link"
+                       title="Click to open location in Google Maps">
+                        <div class="contact-card contact-card-location">
+                            <div class="contact-icon-wrapper">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="contact-label">My Location</span>
+                            <h4 class="contact-value" id="card-location-val">Bangalore, Karnataka, India</h4>
+                            <span class="contact-action-badge">
+                                Open Google Maps <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
+
+                <!-- Embedded Interactive Google Map Card -->
+                <a href="https://maps.google.com/?q=Bangalore,Karnataka,India" 
+                   id="map-card-full-link"
+                   target="_blank" 
+                   class="contact-card-link"
+                   title="Click anywhere to open full Map in Google Maps">
+                    <div class="map-wrapper-card">
+                        <div class="map-header">
+                            <div class="map-title-box">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <div>
+                                    <h4 style="font-size: 1.1rem; color: #fff;">Interactive Location Map</h4>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="map-subtitle-text">Bangalore, Karnataka, India</span>
+                                </div>
+                            </div>
+                            <span class="contact-action-badge">
+                                Launch Google Maps <i class="fa-solid fa-up-right-from-square"></i>
+                            </span>
+                        </div>
+                        
+                        <div class="map-iframe-container">
+                            <iframe id="google-map-iframe" 
+                                    src="https://maps.google.com/maps?q=Bangalore,Karnataka,India&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                                    allowfullscreen="" 
+                                    loading="lazy"></iframe>
+                        </div>
+
+                        <div class="map-footer-cta">
+                            <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">
+                                <i class="fa-solid fa-street-view" style="color: var(--accent-cyan);"></i> Click map card to get driving directions directly.
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#home" class="logo">
+                    SALEEM BASHA <div class="logo-dot"></div>
+                </a>
+
+                <div class="social-icons">
+                    <a href="https://wa.me/919876543210" id="footer-wa-icon" target="_blank" class="social-icon" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="mailto:saleembasha@example.com" id="footer-email-icon" class="social-icon" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://github.com" target="_blank" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <p style="color: var(--text-muted); font-size: 0.85rem;">
+                    © <span id="year">2026</span> Saleem Basha. All rights reserved. Cloud Computing & Web Engineering.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT CONFIGURATION & INTERACTION ================= -->
+    <script>
+        // 1. GLOBAL CONTACT CONFIGURATION (Easily change phone number & map location here)
+        const USER_CONFIG = {
+            name: "Saleem Basha",
+            phoneDisplay: "+91 98765 43210",
+            phoneRaw: "+919876543210",
+            whatsappRaw: "919876543210",
+            email: "saleembasha@example.com",
+            locationName: "Bangalore, Karnataka, India",
+            mapsUrl: "https://maps.google.com/?q=Bangalore,Karnataka,India"
+        };
+
+        // Function to apply configuration dynamically
+        function applyUserConfig() {
+            // Display Phone Number
+            document.getElementById('active-num-display').innerText = USER_CONFIG.phoneDisplay;
+            document.getElementById('card-whatsapp-val').innerText = USER_CONFIG.phoneDisplay;
+            document.getElementById('card-phone-val').innerText = USER_CONFIG.phoneDisplay;
+            document.getElementById('card-email-val').innerText = USER_CONFIG.email;
+            document.getElementById('card-location-val').innerText = USER_CONFIG.locationName;
+            document.getElementById('map-subtitle-text').innerText = USER_CONFIG.locationName;
+
+            // Link Hrefs
+            document.getElementById('nav-whatsapp-link').href = `https://wa.me/${USER_CONFIG.whatsappRaw}?text=Hi%20Saleem%20Basha!`;
+            document.getElementById('hero-whatsapp-btn').href = `https://wa.me/${USER_CONFIG.whatsappRaw}?text=Hi%20Saleem%20Basha!`;
+            document.getElementById('hero-phone-btn').href = `tel:${USER_CONFIG.phoneRaw}`;
+            document.getElementById('card-link-whatsapp').href = `https://wa.me/${USER_CONFIG.whatsappRaw}?text=Hi%20Saleem%20Basha!`;
+            document.getElementById('card-link-phone').href = `tel:${USER_CONFIG.phoneRaw}`;
+            document.getElementById('card-link-email').href = `mailto:${USER_CONFIG.email}?subject=Inquiry`;
+            document.getElementById('card-link-location').href = USER_CONFIG.mapsUrl;
+            document.getElementById('map-card-full-link').href = USER_CONFIG.mapsUrl;
+            document.getElementById('footer-wa-icon').href = `https://wa.me/${USER_CONFIG.whatsappRaw}`;
+            document.getElementById('footer-email-icon').href = `mailto:${USER_CONFIG.email}`;
+        }
+
+        // Run config application on load
+        applyUserConfig();
+
+        // Prompt user to update phone number interactively if desired
+        function updatePhoneNumberPrompt() {
+            const newNum = prompt("Enter your new phone number (e.g. +91 98765 43210):", USER_CONFIG.phoneDisplay);
+            if (newNum && newNum.trim() !== "") {
+                const cleaned = newNum.replace(/[^0-9]/g, '');
+                USER_CONFIG.phoneDisplay = newNum.trim();
+                USER_CONFIG.phoneRaw = "+" + cleaned;
+                USER_CONFIG.whatsappRaw = cleaned;
+                applyUserConfig();
+                alert("Phone & WhatsApp numbers updated across all buttons!");
+            }
+        }
+
+        // 2. Mobile Nav Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        // 3. Animation Preset Styles
+        function setAnimStyle(styleName) {
+            const stage = document.querySelector('.hero-visual-wrapper');
+            const btns = document.querySelectorAll('.anim-style-btn');
+
+            stage.classList.remove('style-square', 'style-pulse');
+            btns.forEach(b => b.classList.remove('active'));
+
+            if (styleName === 'square') {
+                stage.classList.add('style-square');
+                event.target.classList.add('active');
+            } else if (styleName === 'pulse') {
+                stage.classList.add('style-pulse');
+                event.target.classList.add('active');
+            } else {
+                event.target.classList.add('active');
+            }
+        }
+
+        // 4. Custom User Image Upload Preview
+        function previewUserImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('user-hero-img').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
